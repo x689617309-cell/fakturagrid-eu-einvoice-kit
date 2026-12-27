@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Faktura xmlns="http://crd.gov.pl/wzor/2025/06/25/13775/"
+         xmlns:etd="http://crd.gov.pl/xml/schematy/dziedzinowe/mf/2022/01/05/eD/DefinicjeTypy/"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Naglowek>
+    <KodFormularza kodSystemowy="FA (3)" wersjaSchemy="1-0E">FA</KodFormularza>
+    <WariantFormularza>3</WariantFormularza>
+    <DataWytworzeniaFa>2027-01-04T09:15:00Z</DataWytworzeniaFa>
+    <SystemInfo>FakturaGrid Sample Generator</SystemInfo>
+  </Naglowek>
+  <Podmiot1>
+    <DaneIdentyfikacyjne>
+      <NIP>5261040828</NIP>
+      <Nazwa>Nordic Tech Polska Sp. z o.o.</Nazwa>
+    </DaneIdentyfikacyjne>
+    <Adres>
+      <KodKraju>PL</KodKraju>
+      <AdresL1>ul. Prosta 20</AdresL1>
+      <AdresL2>00-850 Warszawa</AdresL2>
+    </Adres>
+  </Podmiot1>
+  <Podmiot2>
+    <DaneIdentyfikacyjne>
+      <NIP>1234563218</NIP>
+      <Nazwa>Krakowskie Centrum Logistyczne Sp. z o.o.</Nazwa>
+    </DaneIdentyfikacyjne>
+    <Adres>
+      <KodKraju>PL</KodKraju>
+      <AdresL1>ul. Mogilska 45</AdresL1>
+      <AdresL2>31-545 Krakow</AdresL2>
+    </Adres>
+  </Podmiot2>
+  <Fa>
+    <KodWaluty>PLN</KodWaluty>
+    <P_1>2027-01-04</P_1>
+    <P_2>FV/2027/01/0042</P_2>
+    <P_6>2027-01-03</P_6>
+    <P_13_1>4500.00</P_13_1>
+    <P_14_1>1035.00</P_14_1>
+    <P_13_2>500.00</P_13_2>
+    <P_14_2>40.00</P_14_2>
+    <P_15>6075.00</P_15>
+    <RodzajFaktury>VAT</RodzajFaktury>
+    <FaWiersze>
+      <FaWiersz>
+        <NrWierszaFa>1</NrWierszaFa>
+        <P_7>Usluga wdrozenia systemu ERP i konfiguracji KSeF</P_7>
+        <P_8A>godz</P_8A>
+        <P_8B>15</P_8B>
+        <P_9A>300.00</P_9A>
+        <P_11>4500.00</P_11>
+        <P_12>23</P_12>
+      </FaWiersz>
+      <FaWiersz>
+        <NrWierszaFa>2</NrWierszaFa>
+        <P_7>Materialy szkoleniowe drukowane (stawka 8%)</P_7>
+        <P_8A>szt</P_8A>
+        <P_8B>10</P_8B>
+        <P_9A>50.00</P_9A>
+        <P_11>500.00</P_11>
+        <P_12>8</P_12>
+      </FaWiersz>
+    </FaWiersze>
+    <Platnosc>
+      <TerminPlatnosci>
+        <Termin>2027-01-18</Termin>
+      </TerminPlatnosci>
+      <FormaPlatnosci>6</FormaPlatnosci>
+      <RachunekBankowy>
+        <NrRB>PL61109010140000071219812874</NrRB>
+      </RachunekBankowy>
+    </Platnosc>
+  </Fa>
+</Faktura>

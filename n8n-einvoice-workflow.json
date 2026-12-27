@@ -1,0 +1,59 @@
+{
+  "name": "FakturaGrid — Auto-Validate EU E-Invoices (KSeF / XRechnung / Factur-X / Peppol) via Apify",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger",
+      "name": "When clicking 'Test workflow' (or swap for Gmail / IMAP Trigger)",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/gemini-worker~eu-einvoice-batch-validator-mcp/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "token", "value": "={{ $env.APIFY_TOKEN }}" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"invoices\": [\n    {\n      \"fileName\": \"invoice.xml\",\n      \"xml\": \"{{ $json.xmlContent }}\"\n    }\n  ],\n  \"exportXlsx\": true\n}"
+      },
+      "id": "apify-call",
+      "name": "FakturaGrid Apify Validator",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [520, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $json.audit.status }}",
+              "operation": "equals",
+              "value2": "ERROR"
+            }
+          ]
+        }
+      },
+      "id": "check-errors",
+      "name": "Has Audit Error or Duplicate?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [780, 300]
+    }
+  ],
+  "connections": {
+    "When clicking 'Test workflow' (or swap for Gmail / IMAP Trigger)": {
+      "main": [[{ "node": "FakturaGrid Apify Validator", "type": "main", "index": 0 }]]
+    },
+    "FakturaGrid Apify Validator": {
+      "main": [[{ "node": "Has Audit Error or Duplicate?", "type": "main", "index": 0 }]]
+    }
+  }
+}
